@@ -52,7 +52,10 @@ jobs:
 
       - name: Install JS dependencies
         shell: bash
-        run: yarn install --frozen-lockfile --ignore-scripts
+        # node:26+ images no longer bundle Yarn 1.
+        run: |
+          command -v yarn >/dev/null || npm install -g yarn@1.22.22
+          yarn install --frozen-lockfile --ignore-scripts
 
       - name: Build prebuilt/index.node
         shell: bash
@@ -112,7 +115,10 @@ jobs:
 
       - name: Install JS dependencies
         shell: bash
-        run: yarn install --frozen-lockfile --ignore-scripts
+        # node:26+ images no longer bundle Yarn 1.
+        run: |
+          command -v yarn >/dev/null || npm install -g yarn@1.22.22
+          yarn install --frozen-lockfile --ignore-scripts
 
       - name: Test (API + parity with 0.1.8)
         shell: bash
