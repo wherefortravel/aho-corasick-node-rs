@@ -1,6 +1,6 @@
 # aho-corasick-node-rs
 
-Works on any Node.js version with Node-API 6 (Node >= 10.20), including Node 22 and 24: the binary is
+Works on any Node.js version with Node-API 6 (Node >= 10.20), including Node 22, 24 and 26: the binary is
 built against Node-API, so there is one prebuilt binary per platform rather than one per Node ABI.
 
 [https://en.wikipedia.org/wiki/Aho%E2%80%93Corasick_algorithm][Aho-Corasick] Rust library Node.js bindings
@@ -26,8 +26,8 @@ console.log(matches)
 
 Binaries are built and attached to releases by `.github/workflows/build.yml`:
 
-- Every pull request builds `napi-{linux,darwin}-{x64,arm64}.tar.gz` and tests each one on Node 22
-  and Node 24, including `lib/parity.test.js`, which replays 6000+ recorded inputs against the
+- Every pull request builds `napi-{linux,darwin}-{x64,arm64}.tar.gz` and tests each one on Node 22,
+  24 and 26, including `lib/parity.test.js`, which replays 6000+ recorded inputs against the
   output of the 0.1.8 build.
 - Pushing a tag equal to the `package.json` version (e.g. `0.1.9`) does the same and then creates
   the GitHub release with the four tarballs. `node-pre-gyp` downloads them from
